@@ -12,7 +12,7 @@ import utils.ScenarioContext;
 public class BrowserHooks {
     private WebDriver driver;
 
-    @Before("@UI or @Test")
+    @Before()
     public void setUpBrowser() {
         Log.info("Initializing browser setup...");
         driver = DriverFactory.getDriver();
@@ -25,7 +25,7 @@ public class BrowserHooks {
         Log.info("Browser setup completed.");
     }
 
-    @After("@UI or @Test")
+    @After()
     public void tearDownBrowser() {
         DriverFactory.quitDriver();
         ScenarioContext.clear();

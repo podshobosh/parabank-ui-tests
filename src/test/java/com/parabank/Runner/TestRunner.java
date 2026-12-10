@@ -11,10 +11,7 @@ import io.cucumber.testng.CucumberOptions;
                 "html:target/cucumber-reports.html",
                 "json:target/cucumber.json",
                 "junit:target/cucumber.xml"
-        },
-        monochrome = true,
-        tags = "@e2e",
-        dryRun = false
+        }
 )
 public class TestRunner extends AbstractTestNGCucumberTests {
 }

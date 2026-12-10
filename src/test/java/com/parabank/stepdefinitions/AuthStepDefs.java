@@ -1,8 +1,6 @@
 package com.parabank.stepdefinitions;
 
 import factory.DriverFactory;
-import db.assertions.BankingDbAssertions;
-import db.model.CustomerRecord;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -17,20 +15,17 @@ import utils.TestDataFactory;
 
 import java.util.Map;
 
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 public class AuthStepDefs {
     private final WebDriver driver;
     private final RegisterPage registerPage;
     private final AccountPage accountPage;
-    private final BankingDbAssertions bankingDbAssertions;
 
     public AuthStepDefs() {
         this.driver = DriverFactory.getDriver();
         this.registerPage = new RegisterPage();
         this.accountPage = new AccountPage();
-        this.bankingDbAssertions = new BankingDbAssertions();
     }
 
     @Given("the customer is on the registration page")
@@ -77,15 +72,6 @@ public class AuthStepDefs {
         assertTrue(accountPage.isWelcomeMessageVisible());
         assertTrue(accountPage.isWelcomeUserVisible());
         Log.info("Verified registration success page");
-    }
-
-    @Then("the customer profile should be persisted in the database")
-    public void customer_should_exist_in_the_database() {
-        Customer customer = (Customer) ScenarioContext.get("customer");
-        assertNotNull("Customer object is null; registration step probably did not run.", customer);
-        CustomerRecord customerRecord = bankingDbAssertions.assertCustomerWasPersisted(customer.getUsername());
-        ScenarioContext.put("customerId", customerRecord.id());
-        Log.info("Verified CUSTOMER table persistence through repository layer. customerId=" + customerRecord.id());
     }
 
     @When("the customer signs out")

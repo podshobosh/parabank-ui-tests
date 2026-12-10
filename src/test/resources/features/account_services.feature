@@ -1,4 +1,4 @@
-@UI @account
+@UI
 Feature: Account services
   Authenticated customers should be able to manage account services from the Parabank portal.
 
