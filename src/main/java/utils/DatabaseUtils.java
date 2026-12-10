@@ -3,7 +3,6 @@ package utils;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.Optional;
 
 public final class DatabaseUtils {
@@ -31,21 +30,6 @@ public final class DatabaseUtils {
         } catch (SQLException e) {
             Log.error("Database connectivity check failed", e);
             return false;
-        }
-    }
-
-    /**
-     * DANGER: Wipes Parabank data in a local Docker instance only when explicitly requested by hooks.
-     * Test validation should use repository classes under src/test/java/db instead of destructive cleanup.
-     */
-    public static void dangerouslyWipeParabankDatabase() {
-        try (Connection conn = getConnection(); Statement stmt = conn.createStatement()) {
-            stmt.execute("DELETE FROM TRANSACTION");
-            stmt.execute("DELETE FROM ACCOUNT");
-            stmt.execute("DELETE FROM CUSTOMER");
-            Log.info("Parabank database wiped (CUSTOMER/ACCOUNT/TRANSACTION)");
-        } catch (SQLException e) {
-            throw new RuntimeException("Failed to wipe Parabank database", e);
         }
     }
 
