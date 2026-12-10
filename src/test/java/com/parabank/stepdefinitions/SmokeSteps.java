@@ -1,12 +1,12 @@
 package com.parabank.stepdefinitions;
 
-import factory.DriverFactory;
+import com.parabank.factory.DriverFactory;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import org.openqa.selenium.WebDriver;
-import pages.HomePage;
-import utils.ConfigReader;
-import utils.Log;
+import com.parabank.pages.HomePage;
+import com.parabank.utils.ConfigReader;
+import com.parabank.utils.Log;
 
 import static org.junit.Assert.assertTrue;
 

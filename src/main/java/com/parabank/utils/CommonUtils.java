@@ -1,6 +1,6 @@
-package utils;
+package com.parabank.utils;
 
-import factory.DriverFactory;
+import com.parabank.factory.DriverFactory;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;

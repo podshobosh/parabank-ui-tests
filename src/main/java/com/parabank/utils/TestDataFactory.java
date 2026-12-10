@@ -1,6 +1,6 @@
-package utils;
+package com.parabank.utils;
 
-import models.Customer;
+import com.parabank.models.Customer;
 
 public final class TestDataFactory {
     private TestDataFactory() {

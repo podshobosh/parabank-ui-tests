@@ -1,4 +1,4 @@
-package models;
+package com.parabank.models;
 
 public class Customer {
     private String firstName;

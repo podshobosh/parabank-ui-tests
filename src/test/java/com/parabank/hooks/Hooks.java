@@ -1,4 +1,4 @@
-package hooks;
+package com.parabank.hooks;
 
 import com.aventstack.extentreports.MediaEntityBuilder;
 import io.cucumber.java.AfterAll;
@@ -8,10 +8,10 @@ import io.cucumber.java.Scenario;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
-import factory.DriverFactory;
-import utils.Log;
-import utils.ScreenshotUtils;
-import utils.ExtentReportManager;
+import com.parabank.factory.DriverFactory;
+import com.parabank.utils.Log;
+import com.parabank.utils.ScreenshotUtils;
+import com.parabank.utils.ExtentReportManager;
 
 public class Hooks {
 

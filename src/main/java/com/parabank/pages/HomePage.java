@@ -1,13 +1,13 @@
-package pages;
+package com.parabank.pages;
 
-import factory.DriverFactory;
+import com.parabank.factory.DriverFactory;
 import lombok.Getter;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
-import utils.CommonUtils;
-import utils.Log;
+import com.parabank.utils.CommonUtils;
+import com.parabank.utils.Log;
 
 public class HomePage {
 

@@ -1,4 +1,4 @@
-package factory;
+package com.parabank.factory;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -7,8 +7,8 @@ import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
-import utils.ConfigReader;
-import utils.Log;
+import com.parabank.utils.ConfigReader;
+import com.parabank.utils.Log;
 
 import java.time.Duration;
 

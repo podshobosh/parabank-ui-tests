@@ -1,13 +1,13 @@
 package com.parabank.stepdefinitions;
 
-import factory.DriverFactory;
+import com.parabank.factory.DriverFactory;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
-import pages.AccountPage;
-import utils.Log;
-import utils.ScenarioContext;
+import com.parabank.pages.AccountPage;
+import com.parabank.utils.Log;
+import com.parabank.utils.ScenarioContext;
 
 public class AccountServicesStepDefs {
     private final WebDriver driver;

@@ -1,17 +1,17 @@
 package com.parabank.stepdefinitions;
 
-import factory.DriverFactory;
+import com.parabank.factory.DriverFactory;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import models.Customer;
+import com.parabank.models.Customer;
 import org.openqa.selenium.WebDriver;
-import pages.AccountPage;
-import pages.RegisterPage;
-import utils.ConfigReader;
-import utils.Log;
-import utils.ScenarioContext;
-import utils.TestDataFactory;
+import com.parabank.pages.AccountPage;
+import com.parabank.pages.RegisterPage;
+import com.parabank.utils.ConfigReader;
+import com.parabank.utils.Log;
+import com.parabank.utils.ScenarioContext;
+import com.parabank.utils.TestDataFactory;
 
 import java.util.Map;
 

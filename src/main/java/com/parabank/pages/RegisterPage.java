@@ -1,13 +1,13 @@
-package pages;
+package com.parabank.pages;
 
-import factory.DriverFactory;
-import models.Customer;
+import com.parabank.factory.DriverFactory;
+import com.parabank.models.Customer;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
-import utils.AppUrls;
-import utils.Log;
+import com.parabank.utils.AppUrls;
+import com.parabank.utils.Log;
 
 import java.util.Map;
 

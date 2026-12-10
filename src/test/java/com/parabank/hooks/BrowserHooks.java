@@ -1,13 +1,13 @@
-package hooks;
+package com.parabank.hooks;
 
-import factory.DriverFactory;
+import com.parabank.factory.DriverFactory;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import org.openqa.selenium.WebDriver;
-import utils.ConfigReader;
-import utils.HoldOn;
-import utils.Log;
-import utils.ScenarioContext;
+import com.parabank.utils.ConfigReader;
+import com.parabank.utils.HoldOn;
+import com.parabank.utils.Log;
+import com.parabank.utils.ScenarioContext;
 
 public class BrowserHooks {
     private WebDriver driver;

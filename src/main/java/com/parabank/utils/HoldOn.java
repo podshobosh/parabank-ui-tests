@@ -1,4 +1,4 @@
-package utils;
+package com.parabank.utils;
 
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;

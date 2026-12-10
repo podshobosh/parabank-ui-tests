@@ -1,4 +1,4 @@
-package utils;
+package com.parabank.utils;
 
 public final class AppUrls {
     public static final String BASE_URL = ConfigReader.getProperty("base.ui.url", "http://localhost:8080/parabank");
