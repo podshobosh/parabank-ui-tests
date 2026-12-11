@@ -8,8 +8,6 @@ import io.cucumber.java.Scenario;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
-
-import com.parabank.context.TestContext;
 import com.parabank.factory.DriverFactory;
 import com.parabank.utils.Log;
 import com.parabank.utils.ScreenshotUtils;
