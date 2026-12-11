@@ -13,6 +13,7 @@ import com.parabank.utils.Log;
 import java.time.Duration;
 
 public final class DriverFactory {
+
     private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
 
     private DriverFactory() {
@@ -53,27 +54,38 @@ public final class DriverFactory {
                 throw new IllegalArgumentException("Unsupported browser: " + browser);
         }
 
-        webDriver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(ConfigReader.getIntProperty("page.load.timeout", 30)));
+        webDriver.manage().timeouts()
+                .pageLoadTimeout(Duration.ofSeconds(ConfigReader.getIntProperty("page.load.timeout", 30)));
         webDriver.manage().timeouts().implicitlyWait(Duration.ZERO);
+
         DRIVER.set(webDriver);
+
         return webDriver;
     }
 
     public static WebDriver getDriver() {
-        WebDriver webDriver = DRIVER.get();
-        return webDriver == null ? initializeDriver() : webDriver;
+        WebDriver driver = DRIVER.get();
+        if (driver == null) {
+            throw new IllegalStateException(
+                    "No WebDriver on this thread. Was initializeDriver() called in the @Before hook?");
+        }
+        return driver;
     }
 
-    public static WebDriver peekDriver() {
+    public static WebDriver peekDriver() { // nullable for screenshot hook
         return DRIVER.get();
     }
 
     public static void quitDriver() {
-        WebDriver webDriver = DRIVER.get();
-        if (webDriver != null) {
-            Log.info("Tearing down the browser...");
-            webDriver.quit();
-            DRIVER.remove();
+        WebDriver driver = DRIVER.get();
+        if (driver != null) {
+            Log.info("Tearing down browser...");
+            try {
+                driver.quit();
+            } finally {
+                DRIVER.remove();
+            }
         }
     }
+
 }

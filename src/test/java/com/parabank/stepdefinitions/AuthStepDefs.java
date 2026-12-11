@@ -1,16 +1,16 @@
 package com.parabank.stepdefinitions;
 
+import com.parabank.context.TestContext;
 import com.parabank.factory.DriverFactory;
+
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import com.parabank.models.Customer;
-import org.openqa.selenium.WebDriver;
 import com.parabank.pages.AccountPage;
 import com.parabank.pages.RegisterPage;
 import com.parabank.utils.ConfigReader;
 import com.parabank.utils.Log;
-import com.parabank.utils.ScenarioContext;
 import com.parabank.utils.TestDataFactory;
 
 import java.util.Map;
@@ -18,31 +18,31 @@ import java.util.Map;
 import static org.junit.Assert.assertTrue;
 
 public class AuthStepDefs {
-    private final WebDriver driver;
-    private final RegisterPage registerPage;
+    private final TestContext context;
     private final AccountPage accountPage;
+    private final RegisterPage registerPage;
 
-    public AuthStepDefs() {
-        this.driver = DriverFactory.getDriver();
-        this.registerPage = new RegisterPage();
-        this.accountPage = new AccountPage();
+    public AuthStepDefs(TestContext context) {
+        this.context = context;
+        this.registerPage = new RegisterPage(DriverFactory.getDriver());
+        this.accountPage = new AccountPage(DriverFactory.getDriver());
     }
 
     @Given("the customer is on the registration page")
     public void the_user_on_the_parabank_registration_page() {
         registerPage.openRegisterPage();
         assertTrue(registerPage.isOnRegistrationPage());
-        Log.info("Verified user is on the registration page");
     }
 
     @When("the customer registers with valid generated profile information")
     public void user_registers_with_generated_valid_customer_details() {
         Customer customer = TestDataFactory.validRetailBankingCustomer();
-        ScenarioContext.put("customer", customer);
-        ScenarioContext.put("username", customer.getUsername());
-        ScenarioContext.put("password", customer.getPassword());
+        context.setCustomer(customer);
+        context.setUsername(customer.getUsername());
+        context.setPassword(customer.getPassword());
+
         registerPage.register(customer);
-        Log.info("Registered generated customer username=" + customer.getUsername());
+        Log.info("Registered generated customer, username=" + customer.getUsername());
     }
 
     @When("user registers with the valid customer details")
@@ -58,44 +58,41 @@ public class AuthStepDefs {
                 credentials.get("phone"),
                 credentials.get("ssn"),
                 uniqueUsername,
-                credentials.get("password")
-        );
-        ScenarioContext.put("customer", customer);
-        ScenarioContext.put("username", customer.getUsername());
-        ScenarioContext.put("password", customer.getPassword());
+                credentials.get("password"));
+        context.setCustomer(customer);
+        context.setUsername(customer.getUsername());
+        context.setPassword(customer.getPassword());
         registerPage.register(customer);
-        Log.info("User entered all required registration data");
+
+        Log.info("Registered customer from data table, username=" + customer.getUsername());
     }
 
     @Then("the customer registration should be successful")
     public void registration_should_succeed() {
         assertTrue(accountPage.isWelcomeMessageVisible());
         assertTrue(accountPage.isWelcomeUserVisible());
-        Log.info("Verified registration success page");
     }
 
     @When("the customer signs out")
     public void customer_logs_out() {
-        driver.get(ConfigReader.getProperty("base.ui.url") + "/logout.htm");
-        Log.info("Customer logged out");
+        DriverFactory.getDriver().get(ConfigReader.getProperty("base.ui.url") + "/logout.htm");
     }
 
     @When("the customer signs in with the newly registered credentials")
     public void customer_logs_in_with_the_newly_registered_credentials() {
-        accountPage.login(ScenarioContext.getString("username"), ScenarioContext.getString("password"));
-        Log.info("Logged in with newly registered credentials");
+        accountPage.login(context.getUsername(), context.getPassword());
     }
 
     @When("customer logs in with registered credentials")
     public void customer_logs_in_with_registered_credentials() {
         accountPage.login(ConfigReader.getProperty("test.user"), ConfigReader.getProperty("test.pass"));
-        ScenarioContext.put("customerId", Integer.parseInt(ConfigReader.getProperty("test.customer.id")));
-        Log.info("Logged in with configured smoke credentials");
+        context.setCustomerId(Integer.parseInt(ConfigReader.getProperty("test.customer.id")));
+
+        Log.info("Logged in as configured test user=" + ConfigReader.getProperty("test.user"));
     }
 
     @Then("account overview should be displayed")
     public void account_overview_should_be_displayed() {
         assertTrue(accountPage.isAccountOverviewTextDisplayed());
-        Log.info("Verified account overview is displayed");
     }
 }

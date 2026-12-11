@@ -8,6 +8,8 @@ import io.cucumber.java.Scenario;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
+
+import com.parabank.context.TestContext;
 import com.parabank.factory.DriverFactory;
 import com.parabank.utils.Log;
 import com.parabank.utils.ScreenshotUtils;
@@ -16,7 +18,9 @@ import com.parabank.utils.ExtentReportManager;
 public class Hooks {
 
     private static final Logger failedLogger = LogManager.getLogger("failedScenarioLogger");
-    private WebDriver driver;
+
+    public Hooks() {
+    }
 
     @Before
     public void beforeScenario(Scenario scenario) {
@@ -33,7 +37,7 @@ public class Hooks {
 
     @After
     public void afterScenario(Scenario scenario) {
-        driver = DriverFactory.peekDriver();
+        WebDriver driver = DriverFactory.getDriver();
 
         if (scenario.isFailed()) {
             Log.error("Scenario failed: " + scenario.getName());
@@ -48,11 +52,11 @@ public class Hooks {
                     Log.error("Failed to capture screenshot", e);
                     ExtentReportManager.getTest().fail("Scenario failed, (screenshot capture failed)");
                 }
-            }else{
+            } else {
                 Log.warn("Driver was null. Screenshot was not taken");
                 ExtentReportManager.getTest().fail("Scenario failed. (no Driver available)");
             }
-        }else {
+        } else {
             ExtentReportManager.getTest()
                     .pass("Scenario passed: " + scenario.getName());
         }
@@ -64,7 +68,7 @@ public class Hooks {
     }
 
     @AfterAll
-    public static void afterAll(){ // static hooks
+    public static void afterAll() { // static hooks
         ExtentReportManager.flush();
     }
 

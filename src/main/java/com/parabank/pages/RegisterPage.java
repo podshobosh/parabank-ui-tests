@@ -1,6 +1,5 @@
 package com.parabank.pages;
 
-import com.parabank.factory.DriverFactory;
 import com.parabank.models.Customer;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -9,14 +8,12 @@ import org.openqa.selenium.support.PageFactory;
 import com.parabank.utils.AppUrls;
 import com.parabank.utils.Log;
 
-import java.util.Map;
-
 public class RegisterPage extends HomePage {
     private final WebDriver driver;
 
-    public RegisterPage() {
-
-        this.driver = DriverFactory.getDriver();
+    public RegisterPage(WebDriver driver) {
+        super(driver);
+        this.driver = driver;
         PageFactory.initElements(this.driver, this);
 
     }
@@ -57,11 +54,9 @@ public class RegisterPage extends HomePage {
     @FindBy(xpath = "//input[@value='Register']")
     private WebElement registerButton;
 
-
     public void navigateToRegisterPage() {
         getRegisterLink().click();
     }
-
 
     public void openRegisterPage() {
         driver.get(AppUrls.REGISTRATION_PAGE);
@@ -97,6 +92,5 @@ public class RegisterPage extends HomePage {
         element.clear();
         element.sendKeys(value);
     }
-
 
 }

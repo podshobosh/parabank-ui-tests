@@ -1,20 +1,17 @@
 package com.parabank.pages;
 
-import com.parabank.factory.DriverFactory;
 import lombok.Getter;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import com.parabank.utils.CommonUtils;
-import com.parabank.utils.Log;
 
 public class HomePage {
-
     private final WebDriver driver;
 
-    public HomePage() {
-        this.driver = DriverFactory.getDriver();
+    public HomePage(WebDriver driver) {
+        this.driver = driver;
         PageFactory.initElements(this.driver, this);
     }
 
@@ -37,13 +34,11 @@ public class HomePage {
     @FindBy(xpath = "//a[text()='Register']")
     private WebElement registerLink;
 
+    public void login(String username, String password) {
+        CommonUtils.type(driver, usernameInputBox, username);
+        CommonUtils.type(driver, passwordInputBox, password);
 
-    public void login(String username, String password){
-        CommonUtils.type(usernameInputBox, username);
-        CommonUtils.type(passwordInputBox, password);
-        
         loginButton.click();
     }
-
 
 }

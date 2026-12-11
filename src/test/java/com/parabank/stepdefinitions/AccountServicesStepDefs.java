@@ -1,33 +1,35 @@
 package com.parabank.stepdefinitions;
 
+import com.parabank.context.TestContext;
 import com.parabank.factory.DriverFactory;
+
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.junit.Assert;
-import org.openqa.selenium.WebDriver;
 import com.parabank.pages.AccountPage;
 import com.parabank.utils.Log;
-import com.parabank.utils.ScenarioContext;
 
 public class AccountServicesStepDefs {
-    private final WebDriver driver;
+
+    private final TestContext context;
     private final AccountPage accountPage;
 
-    public AccountServicesStepDefs() {
-        this.driver = DriverFactory.getDriver();
-        this.accountPage = new AccountPage();
+    public AccountServicesStepDefs(TestContext context) {
+
+        this.context = context;
+        this.accountPage = new AccountPage(DriverFactory.getDriver());
     }
 
     @When("the customer navigates to Open New Account")
     public void customer_clicks_on_open_new_account() {
         accountPage.goToNewAccount();
-        Log.info("Navigated to Open New Account page");
     }
 
     @Then("the Open New Account page should be displayed")
     public void customer_should_be_on_the_open_account_page() {
         accountPage.highlightMessage();
-        Assert.assertTrue("Open New Account header is not displayed", accountPage.getOpenNewAccountMessage().isDisplayed());
+        Assert.assertTrue("Open New Account header is not displayed",
+                accountPage.getOpenNewAccountMessage().isDisplayed());
     }
 
     @Then("the customer selects Checking as the account type")
@@ -50,7 +52,7 @@ public class AccountServicesStepDefs {
         Assert.assertTrue("Account Opened message is missing", accountPage.isConfirmationMessageVisible());
         Assert.assertTrue("Congratulations message is missing", accountPage.getCongratulationMessage().isDisplayed());
         int newAccountId = accountPage.getNewAccountId();
-        ScenarioContext.put("newAccountId", newAccountId);
-        Log.info("New checking account created with id=" + newAccountId);
+        context.setNewAccountId(newAccountId);
+        Log.info("Opened new checking account, accountId=" + newAccountId);
     }
 }

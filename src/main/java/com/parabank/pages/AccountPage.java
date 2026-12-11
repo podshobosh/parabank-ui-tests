@@ -1,6 +1,5 @@
 package com.parabank.pages;
 
-import com.parabank.factory.DriverFactory;
 import lombok.Getter;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -13,8 +12,9 @@ import com.parabank.utils.HoldOn;
 public class AccountPage extends HomePage {
     private final WebDriver driver;
 
-    public AccountPage() {
-        this.driver = DriverFactory.getDriver();
+    public AccountPage(WebDriver driver) {
+        super(driver);
+        this.driver = driver;
         PageFactory.initElements(driver, this);
     }
 

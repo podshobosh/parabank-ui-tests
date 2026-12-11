@@ -7,27 +7,32 @@ import org.openqa.selenium.WebDriver;
 import com.parabank.utils.ConfigReader;
 import com.parabank.utils.HoldOn;
 import com.parabank.utils.Log;
-import com.parabank.utils.ScenarioContext;
 
 public class BrowserHooks {
-    private WebDriver driver;
+    
+
+    public BrowserHooks() {
+    }
 
     @Before()
     public void setUpBrowser() {
-        Log.info("Initializing browser setup...");
-        driver = DriverFactory.getDriver();
+        Log.info("Initializing browser setup ...");
+
+        WebDriver driver = DriverFactory.initializeDriver();
+
         driver.manage().deleteAllCookies();
         driver.manage().window().maximize();
+
         String baseUrl = ConfigReader.getProperty("home.page.url");
         Log.info("Navigating to: " + baseUrl);
         driver.get(baseUrl);
         HoldOn.waitForPageToLoad(driver);
+
         Log.info("Browser setup completed.");
     }
 
-    @After()
+    @After(order = 0)
     public void tearDownBrowser() {
         DriverFactory.quitDriver();
-        ScenarioContext.clear();
     }
 }

@@ -1,6 +1,5 @@
 package com.parabank.utils;
 
-import com.parabank.factory.DriverFactory;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -8,7 +7,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 
 public class CommonUtils {
-
 
     /**
      * Verifies that the current URL matches the expected URL.
@@ -20,7 +18,8 @@ public class CommonUtils {
     public static void verifyUrl(WebDriver driver, String expectedUrl) {
         // Get the current URL from the browser
         String actualUrl = driver.getCurrentUrl();
-        // Normalize both URLs: trim spaces and convert to lowercase for a tolerant comparison
+        // Normalize both URLs: trim spaces and convert to lowercase for a tolerant
+        // comparison
         String normalizedExpectedUrl = expectedUrl.trim().toLowerCase();
         String normalizedActualUrl = actualUrl.trim().toLowerCase();
 
@@ -40,7 +39,8 @@ public class CommonUtils {
     }
 
     /**
-     * Verifies that the current page title matches the expected title (case-insensitive and trimmed).
+     * Verifies that the current page title matches the expected title
+     * (case-insensitive and trimmed).
      *
      * @param driver        The WebDriver instance.
      * @param expectedTitle The expected title to verify against.
@@ -61,7 +61,8 @@ public class CommonUtils {
         // Validate the title
         if (!actualTitle.equals(normalizedExpectedTitle)) {
             Log.error("The page title is incorrect!");
-            throw new RuntimeException("Expected Title: \"" + normalizedExpectedTitle + "\", but got: \"" + actualTitle + "\"");
+            throw new RuntimeException(
+                    "Expected Title: \"" + normalizedExpectedTitle + "\", but got: \"" + actualTitle + "\"");
         }
 
         // Log success if titles match
@@ -84,8 +85,8 @@ public class CommonUtils {
         }
     }
 
-    public static void type(WebElement element, String value) {
-        highlight(DriverFactory.getDriver(),element );
+    public static void type(WebDriver driver, WebElement element, String value) {
+        highlight(driver, element);
         element.clear();
         element.sendKeys(value);
     }
@@ -124,20 +125,20 @@ public class CommonUtils {
         }
     }
 
-
-    public static void selectFromDropdownWithText(WebElement el, String visibleText){
+    public static void selectFromDropdownWithText(WebElement el, String visibleText) {
         Select dropdown = new Select(el);
         dropdown.selectByVisibleText(visibleText);
     }
 
-    public static void selectFromDropdownWithIndex(WebElement el, int index){
+    public static void selectFromDropdownWithIndex(WebElement el, int index) {
         Select dropdown = new Select(el);
         dropdown.selectByIndex(index);
     }
 
-    public static void dismissAlert(){
-        HoldOn.waitForAlertToPopUp(DriverFactory.getDriver());
-        Alert alert = DriverFactory.getDriver().switchTo().alert();
-        alert.dismiss();;
+    public static void dismissAlert(WebDriver driver) {
+        HoldOn.waitForAlertToPopUp(driver);
+        Alert alert = driver.switchTo().alert();
+        alert.dismiss();
+        ;
     }
 }
