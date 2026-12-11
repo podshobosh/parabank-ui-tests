@@ -13,6 +13,7 @@
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <threads>3</threads>
 
         <!-- Test stack -->
         <selenium.version>4.55.0</selenium.version>
@@ -107,6 +108,12 @@
                     <includes>
                         <include>**/TestRunner.java</include>
                     </includes>
+                    <properties>
+                        <property>
+                            <name>dataproviderthreadcount</name>
+                            <value>${threads}</value>
+                        </property>
+                    </properties>
                     <systemPropertyVariables>
                         <headless>${headless}</headless>
                         <browser>${browser}</browser>
