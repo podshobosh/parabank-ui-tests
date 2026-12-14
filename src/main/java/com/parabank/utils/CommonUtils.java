@@ -92,36 +92,18 @@ public class CommonUtils {
     }
 
     public static void highlight(WebDriver driver, WebElement element) {
-        try {
-            JavascriptExecutor js = (JavascriptExecutor) driver;
-
-            String originalStyle = element.getAttribute("style");
-            if (originalStyle == null) {
-                originalStyle = "";
-            }
-
-            js.executeScript("arguments[0].scrollIntoView({block:'center'});", element);
-
-            String highlightStyle = originalStyle +
-                    " outline: 3px solid red !important;" +
-                    " background-color: rgba(255, 0, 0, 0.12) !important;" +
-                    " display: inline-block;";
-
-            js.executeScript("arguments[0].setAttribute('style', arguments[1]);", element, highlightStyle);
-
-            Thread.sleep(500);
-
-            js.executeScript("arguments[0].setAttribute('style', arguments[1]);", element, originalStyle);
-
-        } catch (Exception ignored) {
+        if (!ConfigReader.getBooleanProperty("highlight.enabled", false)) {
+            return;
         }
-    }
-
-    public static void sleep(int seconds) {
         try {
-            Thread.sleep(seconds * 1000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
+            String script = "var el = arguments[0];" +
+                    "var old = el.getAttribute('style') || '';" +
+                    "el.scrollIntoView({block:'center'});" +
+                    "el.style.outline = '3px solid red';" +
+                    "setTimeout(function(){ el.setAttribute('style', old); }, 500);";
+            ((JavascriptExecutor) driver).executeScript(script, element);
+        } catch (Exception e) {
+            Log.debug("Could not highlight element: " + e.getMessage());
         }
     }
 

@@ -15,8 +15,9 @@ public class HoldOn {
 
     /**
      * @deprecated Avoid using Thread.sleep().
-     * Use explicit waits instead.
-     * This method exists ONLY for debugging and should not be used in framework logic.
+     *             Use explicit waits instead.
+     *             This method exists ONLY for debugging and should not be used in
+     *             framework logic.
      */
     @Deprecated
     public static void sleep(long milliseconds) {
@@ -26,18 +27,27 @@ public class HoldOn {
             Thread.currentThread().interrupt();
             System.err.println("Sleep interrupted: " + e.getMessage());
         }
+
+    }
+
+    public static void slowMo() {
+        int ms = ConfigReader.getIntProperty("slowmo.ms", 0);
+        if (ms > 0) {
+            sleep(ms);
+        }
     }
 
     // Wait until element is visible
     public static void waitForElementToBeVisible(WebDriver driver, WebElement element) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(elementVisibilityTimeout));
-        wait.until(ExpectedConditions.visibilityOf(element));  // Wait until the element is visible
+        wait.until(ExpectedConditions.visibilityOf(element)); // Wait until the element is visible
     }
 
     // Wait for page to load completely
     public static void waitForPageToLoad(WebDriver driver) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(pageLoadTimeout));
-        wait.until(webDriver -> ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("return document.readyState").equals("complete"));
+        wait.until(webDriver -> ((org.openqa.selenium.JavascriptExecutor) driver)
+                .executeScript("return document.readyState").equals("complete"));
     }
 
     // Wait for an element to be clickable
@@ -60,14 +70,14 @@ public class HoldOn {
 
     }
 
-    public static void waitForAlertToPopUp(WebDriver driver){
+    public static void waitForAlertToPopUp(WebDriver driver) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(defaultWaitTime));
         Alert alert = wait.until(ExpectedConditions.alertIsPresent());
     }
 
-
     /**
-     * Safely clicks a single element: waits clickable, then normal click, JS fallback if intercepted.
+     * Safely clicks a single element: waits clickable, then normal click, JS
+     * fallback if intercepted.
      */
     public static void safeClick(WebDriver driver, WebElement element) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -81,11 +91,12 @@ public class HoldOn {
 
     }
 
-
     /**
-     * Finds a list of elements by locator and clicks the one that matches the given text.
+     * Finds a list of elements by locator and clicks the one that matches the given
+     * text.
      * - Re-finds the list fresh each time to avoid stale elements.
-     * - Retries automatically until the element is found and clicked, or timeout is reached.
+     * - Retries automatically until the element is found and clicked, or timeout is
+     * reached.
      */
     public static void clickOnElementInList(WebDriver driver, By locator, String target) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(defaultWaitTime));
@@ -135,8 +146,7 @@ public class HoldOn {
         try {
             // Wait for element to become invisible
             wait.until(ExpectedConditions.invisibilityOfElementLocated(
-                    locator
-            ));
+                    locator));
         } catch (TimeoutException e) {
             // Preloader might not exist on some pages, that's okay
             Log.info("Preloader not found or already disappeared");
@@ -152,11 +162,9 @@ public class HoldOn {
     public static void waitForTextToBePresent(
             WebDriver driver,
             WebElement element,
-            String expectedText
-    ) {
+            String expectedText) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(defaultWaitTime));
         wait.until(ExpectedConditions.textToBePresentInElementValue(element, expectedText));
     }
-
 
 }

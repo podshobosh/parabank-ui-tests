@@ -6,6 +6,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import com.parabank.utils.AppUrls;
+import com.parabank.utils.HoldOn;
 import com.parabank.utils.Log;
 
 public class RegisterPage extends HomePage {
@@ -79,11 +80,12 @@ public class RegisterPage extends HomePage {
         type(usernameInputBox, customer.getUsername());
         type(passwordInputBox, customer.getPassword());
         type(confirmPassInputBox, customer.getPassword());
-
+        HoldOn.slowMo();
         clickRegisterButton();
     }
 
     public void clickRegisterButton() {
+        HoldOn.slowMo();
         registerButton.click();
         Log.info("Clicked Register button.");
     }
