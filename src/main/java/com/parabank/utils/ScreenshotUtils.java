@@ -14,7 +14,8 @@ public class ScreenshotUtils {
     private static final String SCREENSHOT_DIR = ConfigReader.getProperty("screenshot.dir");
 
     /**
-     * Captures a screenshot of the current browser state and saves it with a timestamped filename.
+     * Captures a screenshot of the current browser state and saves it with a
+     * timestamped filename.
      *
      * @param driver   WebDriver instance.
      * @param testName Descriptive name for the test or step being captured.
@@ -35,9 +36,21 @@ public class ScreenshotUtils {
             FileUtils.copyFile(srcFile, destFile);
 
             Log.info("Screenshot saved at Reports/screenshots/");
-            return "screenshots/" + fileName;   // relative path
+            return "screenshots/" + fileName; // relative path
         } catch (Exception e) {
             Log.error("Failed to capture screenshot for test: " + testName, e);
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static byte[] takeScreenshotAsBytes(WebDriver driver) {
+        try {
+            // Take screenshot as Raw Byte
+            byte[] rawByteScreensshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+            Log.info("Screenshot captured as Raw Byte.");
+            return rawByteScreensshot;
+        } catch (Exception e) {
+            Log.error("Failed to capture Raw Byte screenshot.", e);
             throw new RuntimeException(e);
         }
     }
