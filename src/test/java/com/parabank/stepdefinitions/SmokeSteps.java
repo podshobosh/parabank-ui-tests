@@ -1,6 +1,5 @@
 package com.parabank.stepdefinitions;
 
-import com.parabank.context.TestContext;
 import com.parabank.factory.DriverFactory;
 
 import io.cucumber.java.en.Given;
@@ -8,7 +7,7 @@ import io.cucumber.java.en.Then;
 import com.parabank.pages.HomePage;
 import com.parabank.utils.ConfigReader;
 
-import static org.junit.Assert.assertTrue;
+import org.testng.Assert;
 
 public class SmokeSteps {
 
@@ -25,8 +24,6 @@ public class SmokeSteps {
 
     @Then("the login panel is visible")
     public void the_login_panel_is_visible() {
-        assertTrue(homePage.getUsernameInputBox().isDisplayed());
-        assertTrue(homePage.getPasswordInputBox().isDisplayed());
-        assertTrue(homePage.getLoginButton().isDisplayed());
+        Assert.assertTrue(homePage.isLoginPanelDisplayed(), "Login panel should be displayed on the home page");
     }
 }

@@ -16,7 +16,7 @@ import com.parabank.utils.TestDataFactory;
 
 import java.util.Map;
 
-import static org.junit.Assert.assertTrue;
+import org.testng.Assert;
 
 public class AuthStepDefs {
     private final TestContext context;
@@ -34,7 +34,7 @@ public class AuthStepDefs {
     @Given("the customer is on the registration page")
     public void the_user_on_the_parabank_registration_page() {
         registerPage.openRegisterPage();
-        assertTrue(registerPage.isOnRegistrationPage());
+        Assert.assertTrue(registerPage.isOnRegistrationPage(), "Customer is not on the registration page");
     }
 
     @When("the customer registers with valid generated profile information")
@@ -72,8 +72,8 @@ public class AuthStepDefs {
 
     @Then("the customer registration should be successful")
     public void registration_should_succeed() {
-        assertTrue(accountPage.isWelcomeMessageVisible());
-        assertTrue(accountPage.isWelcomeUserVisible());
+        Assert.assertTrue(accountPage.isWelcomeMessageVisible(), "Welcome message is not visible");
+        Assert.assertTrue(accountPage.isWelcomeUserVisible(), "Welcome User is not visible");
     }
 
     @When("the customer signs out")
@@ -96,6 +96,6 @@ public class AuthStepDefs {
 
     @Then("account overview should be displayed")
     public void account_overview_should_be_displayed() {
-        assertTrue(accountPage.isAccountOverviewTextDisplayed());
+        Assert.assertTrue(accountPage.isAccountOverviewTextDisplayed(), "Account Overview text is displayed");
     }
 }

@@ -1,10 +1,8 @@
 package com.parabank.pages;
 
-import lombok.Getter;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 import com.parabank.utils.AppUrls;
 import com.parabank.utils.CommonUtils;
 import com.parabank.utils.HoldOn;
@@ -15,18 +13,15 @@ public class AccountPage extends BasePage {
         super(driver);
     }
 
-    @Getter
     @FindBy(xpath = "//div[@id='rightPanel']/h1")
     private WebElement welcomeUserHeader;
 
-    @Getter
     @FindBy(xpath = "//p[text()='Your account was created successfully. You are now logged in.']")
     private WebElement successMessage;
 
     @FindBy(xpath = "//h1[contains(.,'Accounts Overview')]")
     private WebElement accountOverviewText;
 
-    @Getter
     @FindBy(xpath = "//h1[contains(.,'Open New Account')]")
     private WebElement openNewAccountMessage;
 
@@ -39,11 +34,9 @@ public class AccountPage extends BasePage {
     @FindBy(xpath = "//input[@value='Open New Account']")
     private WebElement openAccountButton;
 
-    @Getter
     @FindBy(xpath = "//h1[text()='Account Opened!']")
     private WebElement accountOpenedMessage;
 
-    @Getter
     @FindBy(xpath = "//p[contains(.,'Congratulations')]")
     private WebElement congratulationMessage;
 
@@ -96,5 +89,16 @@ public class AccountPage extends BasePage {
     public int getNewAccountId() {
         HoldOn.waitForElementToBeVisible(driver, newAccountIdLink);
         return Integer.parseInt(newAccountIdLink.getText().trim());
+    }
+
+    public boolean isOpenNewAccountMessageDisplayed() {
+        HoldOn.waitForElementToBeVisible(driver, openNewAccountMessage);
+        return openNewAccountMessage.isDisplayed();
+    }
+
+    public boolean isCongratulationMessageDisplayed() {
+        HoldOn.waitForElementToBeVisible(driver, congratulationMessage);
+
+        return congratulationMessage.isDisplayed();
     }
 }

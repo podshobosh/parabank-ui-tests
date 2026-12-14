@@ -5,7 +5,7 @@ import com.parabank.factory.DriverFactory;
 
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.junit.Assert;
+import org.testng.Assert;
 import com.parabank.pages.AccountPage;
 import com.parabank.utils.Log;
 
@@ -28,8 +28,8 @@ public class AccountServicesStepDefs {
     @Then("the Open New Account page should be displayed")
     public void customer_should_be_on_the_open_account_page() {
         accountPage.highlightMessage();
-        Assert.assertTrue("Open New Account header is not displayed",
-                accountPage.getOpenNewAccountMessage().isDisplayed());
+        Assert.assertTrue(accountPage.isOpenNewAccountMessageDisplayed(),
+                "Open New Account header should be displayed");
     }
 
     @Then("the customer selects Checking as the account type")
@@ -49,8 +49,8 @@ public class AccountServicesStepDefs {
 
     @Then("the new checking account should be displayed in the UI")
     public void the_new_account_should_be_created_successfully() {
-        Assert.assertTrue("Account Opened message is missing", accountPage.isConfirmationMessageVisible());
-        Assert.assertTrue("Congratulations message is missing", accountPage.getCongratulationMessage().isDisplayed());
+        Assert.assertTrue(accountPage.isConfirmationMessageVisible(), "Account Opened message is missing");
+        Assert.assertTrue(accountPage.isCongratulationMessageDisplayed(), "Congratulations message is missing");
         int newAccountId = accountPage.getNewAccountId();
         context.setNewAccountId(newAccountId);
         Log.info("Opened new checking account, accountId=" + newAccountId);
