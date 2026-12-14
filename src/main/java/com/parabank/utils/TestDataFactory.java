@@ -1,5 +1,8 @@
 package com.parabank.utils;
 
+import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
+
 import com.parabank.models.Customer;
 
 public final class TestDataFactory {
@@ -7,7 +10,7 @@ public final class TestDataFactory {
     }
 
     public static Customer validRetailBankingCustomer() {
-        String unique = String.valueOf(System.currentTimeMillis());
+
         return new Customer(
                 "Jordan",
                 "Taylor",
@@ -15,10 +18,13 @@ public final class TestDataFactory {
                 "Arlington",
                 "VA",
                 "22201",
-                "703555" + unique.substring(unique.length() - 4),
-                "123" + unique.substring(unique.length() - 6),
-                "qa_user_" + unique,
-                "Test@1234"
-        );
+                "703555" + ThreadLocalRandom.current().nextInt(1000, 1000),
+                "123" + ThreadLocalRandom.current().nextInt(100000, 1000000),
+                uniqueUsername(),
+                "Test@1234");
+    }
+
+    public static String uniqueUsername() {
+        return "pb_" + UUID.randomUUID().toString().substring(0, 8);
     }
 }

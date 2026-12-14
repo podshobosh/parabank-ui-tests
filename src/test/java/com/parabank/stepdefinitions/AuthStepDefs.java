@@ -50,7 +50,7 @@ public class AuthStepDefs {
 
     @When("user registers with the valid customer details")
     public void user_registers_with_the_valid_customer_details(Map<String, String> credentials) {
-        String uniqueUsername = "pb_" + System.currentTimeMillis();
+        String uniqueUsername = TestDataFactory.uniqueUsername();
         Customer customer = new Customer(
                 credentials.get("firstName"),
                 credentials.get("lastName"),
