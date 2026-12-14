@@ -31,17 +31,13 @@ public class HomePage extends BasePage {
         CommonUtils.type(driver, usernameInputBox, username);
         CommonUtils.type(driver, passwordInputBox, password);
         HoldOn.slowMo();
-        loginButton.click();
+        HoldOn.safeClick(driver, loginButton);
     }
 
     public boolean isLoginPanelDisplayed() {
-        HoldOn.waitForElementToBeVisible(driver, usernameInputBox);
-        HoldOn.waitForElementToBeVisible(driver, passwordInputBox);
-        HoldOn.waitForElementToBeVisible(driver, loginButton);
-
-        return usernameInputBox.isDisplayed()
-                && passwordInputBox.isDisplayed()
-                && loginButton.isDisplayed();
+        return isVisible(usernameInputBox)
+                && isVisible(passwordInputBox)
+                && isVisible(loginButton);
 
     }
 }

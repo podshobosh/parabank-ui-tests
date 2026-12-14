@@ -72,13 +72,7 @@ public class RegisterPage extends BasePage {
         type(passwordInputBox, customer.getPassword());
         type(confirmPassInputBox, customer.getPassword());
         HoldOn.slowMo();
-        clickRegisterButton();
-    }
-
-    public void clickRegisterButton() {
-        HoldOn.slowMo();
-        registerButton.click();
-        Log.info("Clicked Register button.");
+        HoldOn.safeClick(driver, registerButton);
     }
 
     private void type(WebElement element, String value) {

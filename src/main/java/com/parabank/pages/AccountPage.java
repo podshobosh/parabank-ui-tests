@@ -44,23 +44,19 @@ public class AccountPage extends BasePage {
     private WebElement newAccountIdLink;
 
     public boolean isWelcomeUserVisible() {
-        HoldOn.waitForElementToBeVisible(driver, welcomeUserHeader);
-        return welcomeUserHeader.isDisplayed();
+        return isVisible(welcomeUserHeader);
     }
 
     public boolean isAccountOverviewTextDisplayed() {
-        HoldOn.waitForElementToBeVisible(driver, accountOverviewText);
-        return accountOverviewText.isDisplayed();
+        return isVisible(accountOverviewText);
     }
 
     public boolean isWelcomeMessageVisible() {
-        HoldOn.waitForElementToBeVisible(driver, successMessage);
-        return successMessage.isDisplayed();
+        return isVisible(successMessage);
     }
 
     public void goToNewAccount() {
         driver.get(AppUrls.BASE_URL + "/openaccount.htm");
-        HoldOn.waitForElementToBeVisible(driver, openNewAccountMessage);
     }
 
     public void highlightMessage() {
@@ -78,12 +74,11 @@ public class AccountPage extends BasePage {
     }
 
     public void clickOpenAccountBttn() {
-        openAccountButton.click();
+        HoldOn.safeClick(driver, openAccountButton);
     }
 
     public boolean isConfirmationMessageVisible() {
-        HoldOn.waitForElementToBeVisible(driver, accountOpenedMessage);
-        return accountOpenedMessage.isDisplayed();
+        return isVisible(accountOpenedMessage);
     }
 
     public int getNewAccountId() {
@@ -92,13 +87,10 @@ public class AccountPage extends BasePage {
     }
 
     public boolean isOpenNewAccountMessageDisplayed() {
-        HoldOn.waitForElementToBeVisible(driver, openNewAccountMessage);
-        return openNewAccountMessage.isDisplayed();
+        return isVisible(openNewAccountMessage);
     }
 
     public boolean isCongratulationMessageDisplayed() {
-        HoldOn.waitForElementToBeVisible(driver, congratulationMessage);
-
-        return congratulationMessage.isDisplayed();
+        return isVisible(congratulationMessage);
     }
 }

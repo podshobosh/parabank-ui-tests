@@ -96,6 +96,6 @@ public class AuthStepDefs {
 
     @Then("account overview should be displayed")
     public void account_overview_should_be_displayed() {
-        Assert.assertTrue(accountPage.isAccountOverviewTextDisplayed(), "Account Overview text is displayed");
+        Assert.assertTrue(accountPage.isAccountOverviewTextDisplayed(), "Account Overview text is not displayed");
     }
 }

@@ -80,13 +80,14 @@ public class HoldOn {
      * fallback if intercepted.
      */
     public static void safeClick(WebDriver driver, WebElement element) {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(defaultWaitTime));
         wait.ignoring(StaleElementReferenceException.class)
                 .until(ExpectedConditions.elementToBeClickable(element));
         try {
             element.click();
         } catch (Exception e) {
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+            Log.warn("Normal click failed, falling back to JS click: " + e.getMessage());
         }
 
     }
