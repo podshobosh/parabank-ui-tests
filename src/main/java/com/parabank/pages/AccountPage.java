@@ -9,13 +9,10 @@ import com.parabank.utils.AppUrls;
 import com.parabank.utils.CommonUtils;
 import com.parabank.utils.HoldOn;
 
-public class AccountPage extends HomePage {
-    private final WebDriver driver;
+public class AccountPage extends BasePage {
 
     public AccountPage(WebDriver driver) {
         super(driver);
-        this.driver = driver;
-        PageFactory.initElements(driver, this);
     }
 
     @Getter

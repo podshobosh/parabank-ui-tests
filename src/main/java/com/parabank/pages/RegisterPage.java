@@ -9,14 +9,10 @@ import com.parabank.utils.AppUrls;
 import com.parabank.utils.HoldOn;
 import com.parabank.utils.Log;
 
-public class RegisterPage extends HomePage {
-    private final WebDriver driver;
+public class RegisterPage extends BasePage {
 
     public RegisterPage(WebDriver driver) {
         super(driver);
-        this.driver = driver;
-        PageFactory.initElements(this.driver, this);
-
     }
 
     @FindBy(id = "customer.firstName")
@@ -54,10 +50,6 @@ public class RegisterPage extends HomePage {
 
     @FindBy(xpath = "//input[@value='Register']")
     private WebElement registerButton;
-
-    public void navigateToRegisterPage() {
-        getRegisterLink().click();
-    }
 
     public void openRegisterPage() {
         driver.get(AppUrls.REGISTRATION_PAGE);

@@ -8,12 +8,10 @@ import org.openqa.selenium.support.PageFactory;
 import com.parabank.utils.CommonUtils;
 import com.parabank.utils.HoldOn;
 
-public class HomePage {
-    private final WebDriver driver;
+public class HomePage extends BasePage{
 
     public HomePage(WebDriver driver) {
-        this.driver = driver;
-        PageFactory.initElements(this.driver, this);
+        super(driver);
     }
 
     @Getter

@@ -8,6 +8,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import com.parabank.models.Customer;
 import com.parabank.pages.AccountPage;
+import com.parabank.pages.HomePage;
 import com.parabank.pages.RegisterPage;
 import com.parabank.utils.ConfigReader;
 import com.parabank.utils.Log;
@@ -21,11 +22,13 @@ public class AuthStepDefs {
     private final TestContext context;
     private final AccountPage accountPage;
     private final RegisterPage registerPage;
+    private final HomePage homePage;
 
     public AuthStepDefs(TestContext context) {
         this.context = context;
         this.registerPage = new RegisterPage(DriverFactory.getDriver());
         this.accountPage = new AccountPage(DriverFactory.getDriver());
+        this.homePage = new HomePage(DriverFactory.getDriver());
     }
 
     @Given("the customer is on the registration page")
@@ -80,12 +83,12 @@ public class AuthStepDefs {
 
     @When("the customer signs in with the newly registered credentials")
     public void customer_logs_in_with_the_newly_registered_credentials() {
-        accountPage.login(context.getUsername(), context.getPassword());
+        homePage.login(context.getUsername(), context.getPassword());
     }
 
     @When("customer logs in with registered credentials")
     public void customer_logs_in_with_registered_credentials() {
-        accountPage.login(ConfigReader.getProperty("test.user"), ConfigReader.getProperty("test.pass"));
+        homePage.login(ConfigReader.getProperty("test.user"), ConfigReader.getProperty("test.pass"));
         context.setCustomerId(Integer.parseInt(ConfigReader.getProperty("test.customer.id")));
 
         Log.info("Logged in as configured test user=" + ConfigReader.getProperty("test.user"));

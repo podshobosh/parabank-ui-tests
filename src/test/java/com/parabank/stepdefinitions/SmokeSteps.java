@@ -13,10 +13,8 @@ import static org.junit.Assert.assertTrue;
 public class SmokeSteps {
 
     private HomePage homePage;
-    private final TestContext context;
 
-    public SmokeSteps(TestContext context) {
-        this.context = context;
+    public SmokeSteps() {
         this.homePage = new HomePage(DriverFactory.getDriver());
     }
 
